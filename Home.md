@@ -7,5 +7,7 @@ aesop is primarily used for reliable data change propagation between a source an
 aesop uses the log mining approach of detecting data changes as described by the [LinkedIn Databus](https://github.com/linkedin/databus) project. It also uses the infrastructure components of Databus, mostly for serving change events. The concept of Event Producer, Relay, Event Buffer, Bootstrap, Event Consumer and System Change Number(SCN) are quite appealing and used mostly as-is in aesop.
 
 aesop supports change event detection from the following data stores:
-* MySQL - version 5.6
+* MySQL
+* HBase
+* Any data store with a high throughput iterator service API  
 
