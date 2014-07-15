@@ -5,7 +5,7 @@ The examples that follow explore the various change propagation implementations 
 
 ## Example: Memory Relay in 5 minutes
 This is the simplest example and requires no coding effort. Please refer to [[Maven Dependencies]] to setup the requisite repository location in your Maven build settings.
-The sample Memory Relay employs a Event producer that generates a series of events simulating fictitious data change events.
+The sample Memory Relay employs an Event producer that generates a series of events simulating fictitious data change events.
 
 Follow these steps to setup and run your first Memory based Relay:
 
@@ -14,7 +14,7 @@ Follow these steps to setup and run your first Memory based Relay:
 * Start the Relay in `sample-memory-relay` directory:
 
 ```xml
-java -cp "./target/sample-memory-relay-1.0.7-SNAPSHOT.jar: \
+java -cp "./target/sample-memory-relay-1.0.7-SNAPSHOT.jar:\
 ./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
 ./src/main/resources/external/bootstrap.xml
 ```
@@ -34,3 +34,30 @@ java -cp "./target/sample-memory-relay-1.0.7-SNAPSHOT.jar: \
 ```
 
 * Point your browser to `http://localhost:9090`. You should see the Aesop relays console: ![Aesop relays console](https://github.com/Flipkart/aesop/raw/master/docs/Aesop_Relay_Dashboard_Relays.png) 
+
+The next step is to run a Consumer for this Memory based Relay. Do the following:
+
+* Run `mvn clean install` in `sample-client` directory. This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
+* Start the Consumer in `sample-client` directory:
+
+```xml
+java -cp "./target/sample-client-1.0.7-SNAPSHOT.jar:\
+./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
+./src/main/resources/external/bootstrap.xml
+```
+
+* A successful start will display a message like below on the console:
+```xml
+*************************************************************************
+ Trooper __
+      __/  \         Runtime Nature : SERVER
+   __/  \__/         Component Container : com.flipkart.aesop.runtime.spring.ClientRuntimeComponentContainer
+  /  \__/  \         Startup Time : 2,278 ms
+  \__/  \__/         Host Name: Regu.local
+     \__/
+*************************************************************************
+17:23:46.443 [main] INFO  o.t.p.r.i.bootstrap.spring.Bootstrap - ** Trooper Bootstrap complete **
+```
+
+* Now refresh the Aesop relays console at `http://localhost:9090`. You should see localhost Consumer and the SCN that it is at. The Metrics link in the dashboard shows live stats for event generation and consumption:
+[Aesop Metrics](https://github.com/Flipkart/aesop/raw/master/docs/Aesop_Relay_Dashboard_Metrics.png)
