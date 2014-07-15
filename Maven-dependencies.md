@@ -1,7 +1,7 @@
-This page lists Maven Dependencies for applications that intend to use aesop libraries.
+This page lists Maven Dependencies for applications that intend to use Aesop libraries.
 
-## aesop release repository
-aesop builds are distributed via the [Clojars](https://clojars.org/) community maintained repository for open source libraries. 
+## Aesop release repository
+Aesop builds are distributed via the [Clojars](https://clojars.org/) community maintained repository for open source libraries. 
 
 Add the following repository to your Maven settings or project POM build file to access releases builds:
 
@@ -14,7 +14,7 @@ Add the following repository to your Maven settings or project POM build file to
 ```
 
 ## Maven artifacts
-aesop is made up of multiple modules. These modules allow users to compose/create Relays using existing event producers and consumers (or) create own relay implementations for data stores that are yet not readily available in aesop.
+Aesop is made up of multiple modules. These modules allow users to compose/create Relays using existing event producers and consumers (or) create own relay implementations for data stores that are yet not readily available in Aesop.
 Version of these artifacts map to stable releases. For e.g. **1.0.0** for Version 1.0.0.
 
 ### Samples
