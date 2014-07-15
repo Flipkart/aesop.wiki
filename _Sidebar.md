@@ -1,5 +1,5 @@
 ### Table of Contents
 * [Aesop Wiki Home](https://github.com/Flipkart/aesop/wiki)
-* [[aesop Design]]
+* [[Aesop Design]]
 * [[Maven dependencies]]
 * [[Getting started and Examples]]
