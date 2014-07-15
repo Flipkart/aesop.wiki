@@ -60,4 +60,4 @@ java -cp "./target/sample-client-1.0.7-SNAPSHOT.jar:\
 ```
 
 * Now refresh the Aesop relays console at `http://localhost:9090`. You should see localhost Consumer and the SCN that it is at. The Metrics link in the dashboard shows live stats for event generation and consumption:
-[Aesop Metrics](https://github.com/Flipkart/aesop/raw/master/docs/Aesop_Relay_Dashboard_Metrics.png)
+![Aesop Metrics](https://github.com/Flipkart/aesop/raw/master/docs/Aesop_Relay_Dashboard_Metrics.png)
