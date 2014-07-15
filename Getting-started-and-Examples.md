@@ -59,5 +59,5 @@ java -cp "./target/sample-client-1.0.7-SNAPSHOT.jar:\
 17:23:46.443 [main] INFO  o.t.p.r.i.bootstrap.spring.Bootstrap - ** Trooper Bootstrap complete **
 ```
 
-* Now refresh the Aesop relays console at `http://localhost:9090`. You should see localhost Consumer and the SCN that it is at. The Metrics link in the dashboard shows live stats for event generation and consumption:
+* Now refresh the Aesop relays console at `http://localhost:9090`. You should see the newly registered localhost Consumer and the SCN of last consumed change event. The Metrics link in the dashboard shows live stats for event generation and consumption:
 ![Aesop Metrics](https://github.com/Flipkart/aesop/raw/master/docs/Aesop_Relay_Dashboard_Metrics.png)
