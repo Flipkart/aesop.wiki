@@ -33,7 +33,7 @@ java -cp "./target/sample-memory-relay-1.0.7-SNAPSHOT.jar:\
 18:28:20.899 [main] INFO  o.t.p.r.i.bootstrap.spring.Bootstrap - ** Trooper Bootstrap complete **
 ```
 
-* Point your browser to `http://localhost:9090`. You should see the Aesop relays console: ![Aesop relays console](https://github.com/Flipkart/aesop/raw/master/docs/Aesop_Relay_Dashboard_Relays.png) 
+* Point your browser to `http://localhost:9090`. You should see the Aesop relays console: ![Aesop relays console](https://github.com/Flipkart/aesop/raw/master/docs/Aesop_Relay_Dashboard_Relays_No_Consumers.png) 
 
 The next step is to run a Consumer for this Memory based Relay. Do the following:
 
