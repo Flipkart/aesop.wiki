@@ -29,8 +29,11 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 | com.flipkart.aesop     | runtime-client   |    Client runtime. Also has base implementations for registering Event consumers on Relays.
 | com.flipkart.aesop     | runtime-client-bootstrap-producer   |    Bootstrap data producing Client runtime. Optional module and has concrete implementation that writes snapshots to MySQL database.
 | com.flipkart.aesop     | runtime-bootstrap   |    Bootstrap server runtime for new clients or those that fall off the Relay and need to catchup. Optional module and has concrete implementation that reads snapshots from MySQL database.
+
 ### Samples
 | GroupID/Org | ArtifactID/Name | Description |
 |:------------|:----------------|:------------|
 | com.flipkart.aesop     | sample-memory-relay   |    Simple Memory based Event producer and Relay
-| com.flipkart.aesop     | sample-client   |    Simple Consumer that logs consumed events      
+| com.flipkart.aesop     | sample-client   |    Simple Consumer that logs consumed events to console/log file
+| com.flipkart.aesop     | sample-client-bootstrap-producer   |  Bootstrap producer that consumes events off a configured Relay and writes it to the configured MySQL bootstrap snapshots database
+| com.flipkart.aesop     | sample-bootstrap-server   |    Bootstrap server that serves snapshot and catchup requests of clients from the configured MySQL bootstrap snapshots database              
