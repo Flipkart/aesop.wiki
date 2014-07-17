@@ -14,8 +14,19 @@ Add the following repository to your Maven settings or project POM build file to
 ```
 
 ## Maven artifacts
-Aesop is made up of multiple modules. These modules allow users to compose/create Relays using existing event producers and consumers (or) create own relay implementations for data stores that are yet not readily available in Aesop.
+Aesop is made up of multiple modules. These modules allow users to compose/create Relays using existing event producers and consumers (or) create own Relay implementations for data stores that are yet not readily available in Aesop.
 Version of these artifacts map to stable releases. For e.g. **1.0.0** for Version 1.0.0.
+
+### Runtime
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.aesop     | runtime   |    Launches the JVM and starts up one or more configured Databus ServerContainer instances (Netty NIO socket listener) for accepting requests. Also manages lifecycle of deployed server containers. Has embedded Jetty based admin console.
+
+### Runtime instances
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.aesop     | runtime-relay   |    Relay runtime. Also has base implementations of Event producers.
+| com.flipkart.aesop     | runtime-relay   |    Client runtime. Also has base implementations for registering Event consumers on Relays.
 
 ### Samples
 | GroupID/Org | ArtifactID/Name | Description |
