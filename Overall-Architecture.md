@@ -1,0 +1,1 @@
+![Overall Architecture](https://github.com/Flipkart/aesop/raw/master/docs/Overall_Architecture.png)
