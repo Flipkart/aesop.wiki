@@ -12,9 +12,14 @@ Design principles in Aesop:
 
 ## Key components of the Aesop architecture
 The key components in the Aesop architecture are:
+
 | Component | Capability Description | Implementation notes |
 |:----------|:-----------------------|:---------------------|
-|  Runtime container |  Provides ability to deploy and manage life-cycle of deployed components | Trooper runtime that manages Spring Application contexts providing DI(Dependency Injection)    
+|  Runtime container |  Provides ability to deploy and manage life-cycle of deployed components | Trooper runtime that manages Spring Application contexts providing DI(Dependency Injection)   
+|  Module management | Ability to deploy and manage multiple components fairly independently | A Runtime registry of LinkedIn Databus ServerContainer instances that are created from Spring configuration files. Also provides class-loader isolation and ability to independently start and shutdown ServerContainer instances.
+| Relay | Relay that hosts Event producers and enables consumers to register and consume events| LinkedIn Databus Relay
+
+ 
 
 ## Logical Architecture
 
