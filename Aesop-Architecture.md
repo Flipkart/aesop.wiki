@@ -1,7 +1,7 @@
 This page describes the overall Aesop architecture. It details architecture principles, system design and technologies used in building Aesop. The [[Change Propagation Approach]] is a recommended read for an introduction to the architecture.
 
 ## Design Principles
-Aesop may be dubbed as a streaming ETL(Extract Transform Load) system. It provides flexibility in defining each part of the ETL process. As a Change Propagation system it extends the ETL capability to also listen to data changes in the source database - the extent of this capability varies by database type.
+Aesop has some capabilities of a streaming ETL(Extract Transform Load) system. It provides flexibility in defining each part of the ETL process. As a Change Propagation system it extends the ETL capability to also listen to data changes in the source database - the extent of this capability varies by database type.
 Design principles in Aesop:
 * Reliable Change detection mechanism. Should survive process failures and ability to recover and resume.
 * Enable eventual consistency by guaranteeing Atleast-Once delivery of change events.
@@ -11,6 +11,10 @@ Design principles in Aesop:
 * Metrics and monitoring 
 
 ## Key components of the Aesop architecture
+The key components in the Aesop architecture are:
+| Component | Capability Description | Implementation notes |
+|:------------|:----------------|:------------|
+|  Runtime container    |  Provides ability to deploy and manage life-cycle of deployed components  | Trooper runtime that manages Spring Application contexts providing DI(Dependency Injection)    
 
 ## Logical Architecture
 
