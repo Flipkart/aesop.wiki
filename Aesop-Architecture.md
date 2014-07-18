@@ -1,4 +1,4 @@
-This page describes the overall Aesop architecture. It details architecture principles, system design and technologies used in building Aesop. The [[Change Propagation Approach]] is a recommended read for an introduction to the architecture.
+This page describes the overall Aesop architecture. It details architecture principles, system design and technologies used in building Aesop. The [[Change Propagation Approach]] is a recommended read for an introduction to the architecture. Key APIs for extensibility are also discussed here.
 
 ## Design Principles
 Aesop has some capabilities of a streaming ETL(Extract Transform Load) system. It provides flexibility in defining each part of the ETL process. As a Change Propagation system it extends the ETL capability to also listen to data changes in the source database - the extent of this capability varies by database type.
@@ -27,3 +27,6 @@ The key components in the Aesop architecture are:
 ## Logical Architecture
 
 ![Overall Architecture](https://github.com/Flipkart/aesop/raw/master/docs/Overall_architecture.png)
+
+## Aesop modules
+The [[Maven dependencies]] page lists the various modules of Aesop along-with a brief description of the contained implementation. You may re-visit the page to understand how the design layers and component grouping described in this page map to implementation modules.
