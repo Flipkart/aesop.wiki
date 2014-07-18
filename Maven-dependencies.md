@@ -17,6 +17,13 @@ Add the following repository to your Maven settings or project POM build file to
 Aesop is made up of multiple modules. These modules allow users to compose/create Relays using existing event producers and consumers (or) create own Relay implementations for data stores that are yet not readily available in Aesop.
 Version of these artifacts map to stable releases. For e.g. **1.0.0** for Version 1.0.0.
 
+### Event Producers
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.aesop     | mysql-producer   |    Aesop Event producer implementation for MySQL 
+| com.flipkart.aesop     | mysql-hbase   |    Aesop Event producer implementation for HBase 
+| com.flipkart.aesop     | diff-producer   |    Aesop Event producer implementation from Netflix Zeno snapshots and deltas 
+
 ### Runtime
 | GroupID/Org | ArtifactID/Name | Description |
 |:------------|:----------------|:------------|
@@ -44,3 +51,8 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 | com.flipkart.aesop     | sample-client-mysql-relay   |    Simple Consumer for MySQL events that logs consumed events to console/log file
 | com.flipkart.aesop     | sample-snapshot-serializer   |    Trooper batch job with Reader for iterating over sample User data using UserService and Serializer implementations for storing the data as Netflix Zeno snapshot and delta files.
 | com.flipkart.aesop     | sample-diff-relay   |    Relay with Diff Event producer that maps Netflix Zeno TypeDiff instances to the sample Person change event.
+
+### Utilities
+| GroupID/Org | ArtifactID/Name | Description |
+|:------------|:----------------|:------------|
+| com.flipkart.aesop     | avro-schema-generator   |   Utility module for generating Avro schemas for Datastore Meta data. Currently supports only MySQL
