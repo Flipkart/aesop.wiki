@@ -37,3 +37,6 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 | com.flipkart.aesop     | sample-client   |    Simple Consumer that logs consumed events to console/log file
 | com.flipkart.aesop     | sample-client-bootstrap-producer   |  Bootstrap producer that consumes events off a configured Relay and writes it to the configured MySQL bootstrap snapshots database
 | com.flipkart.aesop     | sample-bootstrap-server   |    Bootstrap server that serves snapshot and catchup requests of clients from the configured MySQL bootstrap snapshots database              
+| com.flipkart.aesop     | sample-mysql-relay   |    Relay with MySQL Event producer that maps bin log events to sample Person object
+| com.flipkart.aesop     | sample-hbase-relay   |    Relay with HBase Event producer that maps WAL edit events to sample Person object
+
