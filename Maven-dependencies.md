@@ -39,4 +39,6 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 | com.flipkart.aesop     | sample-bootstrap-server   |    Bootstrap server that serves snapshot and catchup requests of clients from the configured MySQL bootstrap snapshots database              
 | com.flipkart.aesop     | sample-mysql-relay   |    Relay with MySQL Event producer that maps bin log events to sample Person object
 | com.flipkart.aesop     | sample-hbase-relay   |    Relay with HBase Event producer that maps WAL edit events to sample Person object
-
+| com.flipkart.aesop     | sample-client-mysql-relay   |    Simple Consumer for MySQL events that logs consumed events to console/log file
+| com.flipkart.aesop     | sample-snapshot-serializer   |    Trooper batch job with Reader for iterating over sample User data using UserService and Serializer implementations for storing the data as Netflix Zeno snapshot and delta files.
+| com.flipkart.aesop     | sample-diff-relay   |    Relay with Diff Event producer that maps Netflix Zeno TypeDiff instances to the sample Person change event.
