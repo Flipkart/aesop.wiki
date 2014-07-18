@@ -3,7 +3,7 @@
 * [[Change Propagation Approach]]
 * [[Maven dependencies]]
 * [[Getting started and Examples]]
-* [[Overall Architecture]]
+* [[Aesop Architecture]]
 * [[Aesop Change Event Producers]]
     * [[MySQL change event producer]]
     * [[HBase change event producer]]
