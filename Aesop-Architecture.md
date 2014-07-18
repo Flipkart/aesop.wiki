@@ -13,8 +13,8 @@ Design principles in Aesop:
 ## Key components of the Aesop architecture
 The key components in the Aesop architecture are:
 | Component | Capability Description | Implementation notes |
-|:------------|:----------------|:------------|
-|  Runtime container    |  Provides ability to deploy and manage life-cycle of deployed components  | Trooper runtime that manages Spring Application contexts providing DI(Dependency Injection)    
+|:----------|:-----------------------|:---------------------|
+|  Runtime container |  Provides ability to deploy and manage life-cycle of deployed components | Trooper runtime that manages Spring Application contexts providing DI(Dependency Injection)    
 
 ## Logical Architecture
 
