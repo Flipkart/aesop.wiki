@@ -28,6 +28,10 @@ The key components in the Aesop architecture are:
 
 ![Overall Architecture](https://github.com/Flipkart/aesop/raw/master/docs/Overall_architecture.png)
 
+The typical change propagation flow in the pipeline is as follows:
+
+* A Relay is started with one or more configured Event producers. A sample configuration of a relay with one or more Event producers is : [Sample Relay Configuration](https://github.com/Flipkart/aesop/blob/master/sample-hbase-relay/src/main/resources/external/spring-relay-config.xml)
+
 The component separation and design abstraction has these benefits:
 
 * Ability to reuse existing Producers, Relays and Client interfaces and implementations to create a change propagation pipeline where only event mapping and transformations need to be implemented.
@@ -35,10 +39,6 @@ The component separation and design abstraction has these benefits:
 * Interface abstraction for most components. Enables creation and use of database specific change event producers (e.g. Postgres) and Consumers (e.g. indexing MySQL data on Lucene/Solr/Elastic Search)
 * Start with Pull (snapshot based) change propagation and move to Push (replication based) implementation when data freshness matters. Move back and forth beteen the two implementations while preserving the consumer interface.
 * Live monitoring using the Relay dashboard and detailed metrics via JMX
-
-The typical change propagation flow in the pipeline is as follows:
-
-* A Relay is started with one or more configured Event producers. 
 
 ## Aesop modules
 The [[Maven dependencies]] page lists the various modules of Aesop along-with a brief description of the contained implementation. You may re-visit the page to understand how the design layers and component grouping described in this page map to implementation modules.
