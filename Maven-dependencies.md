@@ -27,8 +27,10 @@ Version of these artifacts map to stable releases. For e.g. **1.0.0** for Versio
 |:------------|:----------------|:------------|
 | com.flipkart.aesop     | runtime-relay   |    Relay runtime. Also has base implementations of Event producers.
 | com.flipkart.aesop     | runtime-client   |    Client runtime. Also has base implementations for registering Event consumers on Relays.
+| com.flipkart.aesop     | runtime-client-cluster   |    Clustered Client runtime. Supports HA and Load-balancing using Zookeeper via Apache Helix.
 | com.flipkart.aesop     | runtime-client-bootstrap-producer   |    Bootstrap data producing Client runtime. Optional module and has concrete implementation that writes snapshots to MySQL database.
 | com.flipkart.aesop     | runtime-bootstrap   |    Bootstrap server runtime for new clients or those that fall off the Relay and need to catchup. Optional module and has concrete implementation that reads snapshots from MySQL database.
+| com.flipkart.aesop     | runtime-snapshot-serializer   |    Trooper Batch Job Step and Writer implementations for initializing and writing Netflix Zeno state engine instances for storing snapshots and deltas.
 
 ### Samples
 | GroupID/Org | ArtifactID/Name | Description |
