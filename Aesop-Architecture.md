@@ -38,36 +38,7 @@ The component separation and design abstraction has these benefits:
 
 The typical change propagation flow in the pipeline is as follows:
 
-* A Relay is started with one or more configured Event producers. A relay configuration looks like this:
-
-```xml
-<bean id="relayConfig" class="com.flipkart.aesop.runtime.config.RelayConfig">
-  <property name="relayProperties">
-    <bean id="relayPropertiesFactory" class="org.springframework.beans.factory.config.PropertiesFactoryBean">
-      <property name="singleton" value="true" />
-			<property name="properties">
-				<props>
-					<prop key="databus.relay.container.httpPort">25021</prop>
-					<prop key="databus.relay.container.jmx.rmiEnabled">false</prop>
-					<prop key="databus.relay.eventBuffer.allocationPolicy">MMAPPED_MEMORY</prop>
-					<prop key="databus.relay.eventBuffer.queuePolicy">OVERWRITE_ON_WRITE</prop>
-					<prop key="databus.relay.eventLogReader.enabled">false</prop>
-					<prop key="databus.relay.eventLogWriter.enabled">false</prop>
-					<prop key="databus.relay.schemaRegistry.type">FILE_SYSTEM</prop>
-					<prop key="databus.relay.eventBuffer.maxSize">10240000</prop>
-					<prop key="databus.relay.eventBuffer.readBufferSize">10240</prop>
-					<prop key="databus.relay.eventBuffer.scnIndexSize">10240000</prop>
-					<prop key="databus.relay.eventBuffer.restoreMMappedBuffers">true</prop>
-				</props>
-			</property>
-		</bean>
-	</property>
-	<property name="schemaRegistryLocation" value="schemas_registry" />
-	<property name="mmappedDirectoryLocation" value="../../../sandbox/mmapped_directory" /> <!-- This is relative to projects root -->
-	<property name="maxScnDirectoryLocation" value="../../../sandbox/maxscn_directory" /> <!-- This is relative to projects root -->
-</bean>
-
-``` 
+* A Relay is started with one or more configured Event producers. 
 
 ## Aesop modules
 The [[Maven dependencies]] page lists the various modules of Aesop along-with a brief description of the contained implementation. You may re-visit the page to understand how the design layers and component grouping described in this page map to implementation modules.
