@@ -18,7 +18,7 @@ The key components in the Aesop architecture are:
 |  Runtime container |  Provides ability to deploy and manage life-cycle of deployed components | Trooper runtime that manages Spring Application contexts providing DI(Dependency Injection)   
 |  Module management | Ability to deploy and manage multiple components fairly independently | A Runtime registry of LinkedIn Databus ServerContainer instances that are created from Spring configuration files. Also provides class-loader isolation and ability to independently start and shutdown ServerContainer instances.
 | Relay | Hosts Event producers and enables consumers to register and consume events | LinkedIn Databus Relay. Enhanced in Aesop for configurability, metrics collection and admin console
-| Event Producer | Sources events from source data store. Supports Push and Pull mechanisms | LinkedIn Databus implementation ported and enhanced in Aesop
+| Event Producer | Sources events from source data store | LinkedIn Databus implementation ported and enhanced in Aesop. Supports Push and Pull mechanisms. Pull is based on data snapshots created using Trooper batch and Netflix Zeno
 | Client & Event Consumers | Listens to change events by connecting to a Relay or Bootstrap server | LinkedIn Databus consumer implementations. Enhanced in Aesop for bootstrapping, configurability and admin console
 | Bootstrap producer | Relay client that consumes events and stores it in a snapshots database | LinkedIn Databus Bootstrap producer that stores data in MySQL database. Enhanced in Aesop for configurability.
 | Bootstrap server | Server for bootstrapping new event consumers and those that fall off a Relay | LinkedIn Databus Bootstrap server. Enhanced in Aesop for configurability.
