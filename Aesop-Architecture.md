@@ -58,3 +58,8 @@ The component separation and design abstraction has these benefits:
 The [[Maven dependencies]] page lists the various modules of Aesop along-with a brief description of the contained implementation. You may re-visit the page to understand how the design layers and component grouping described in this page map to implementation modules.
 
 ## Extensibility
+Aesop and the technology stack it leverages has reasonable API and configurability which enable developers to create new Event producer and consumer implementations. The extension mechanisms include:
+* Event Data mappers - These are interface implementations used with one of the supported Event producers in Aesop. For e.g. `BinLogEventMapper` for MySQL, `SepEventMapper` for HBase and `DiffChangeEventMapper` for Zeno.
+* Event Producers - 
+* Event Consumers - 
+* Declarative, Dependency-Injection driven deployments of change propagation pipeline - Convention-over-configuration approach of defining Relay, Event producers and Consumers as beans in files by name : `spring-relay-config.xml` , `spring-client-config.xml` `spring-bootstrap-producer-config.xml` and `spring-bootstrap-config.xml` See sample modules for examples for each type.
