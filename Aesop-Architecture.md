@@ -33,7 +33,10 @@ The typical change propagation flow in the pipeline is as follows:
 * A Relay is started with one or more configured Event producers. A sample configuration of a relay with Event producer is here : [Sample Relay Configuration](https://github.com/Flipkart/aesop/blob/master/sample-hbase-relay/src/main/resources/external/spring-relay-config.xml). The name of the configuration file is fixed as `spring-relay-config.xml`. You may have multiple such files in the deployment directory. The Trooper runtime picks these files and loads Relay and Event Producer instances defined in these files. Each such configuration file is managed as a separate deployment module by Trooper.
     * Each Relay's configuration is defined by an instance of `RelayConfig`. It contains information about such details as listening port, Event buffer allocation policy, Location for storing checkpoints etc. 
     * An Event Producer is associated with a Relay using source configuration i.e. `PhysicalSourceConfig` containing one or more `LogicalSourceConfig`definitions. The Relay configuration file contains these definitions.
-    * The Relay instance is instantiated by a Factory i.e. `DefaultRelayFactory`. This factory takes a source configuration and one or more instances of `ProducerRegistration` that associates an Event producer with a source configuration.
+    * The Relay instance is created by a Factory i.e. `DefaultRelayFactory`. This factory takes a source configuration and one or more instances of `ProducerRegistration` that associates an Event producer with a source configuration.
+* Each Event producer is started by the Relay after initialization using the last seen SCN (System Change Number). The Event producer implementation executes cycles of event sourcing/production and at the end of each cycle, checkpoints the last seen SCN.  
+* The event format varies by source type and usually requires a mapper for transforming it from the source format (bin log or WAL) to the Avro defined type. The Avro type and schema is picked up from the Relay's schema registry based on the type name specified in `LogicalSourceConfig`. The mapped Avro objects are appended to the Event buffer created by the Relay that started the Event producer. The change events are now ready for consumption.
+* 
 
 The component separation and design abstraction has these benefits:
 
