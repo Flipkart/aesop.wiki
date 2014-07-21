@@ -4,10 +4,10 @@ This page describes the overall Aesop architecture. It details architecture prin
 Aesop has some capabilities of a streaming ETL(Extract Transform Load) system. It provides flexibility in defining each part of the ETL process. As a Change Propagation system it extends the ETL capability to also listen to data changes in the source database - the extent of this capability varies by database type.
 Design principles in Aesop:
 * Reliable Change detection mechanism. Should survive process failures and ability to recover and resume.
-* Enable eventual consistency by guaranteeing Atleast-Once delivery of change events.
+* Enable eventual consistency by guaranteeing atleast-once delivery of change events.
 * Unified interface for change event consumers, irrespective of how and from where the events are sourced.
-* Horizontally scalable event sourcing with support for partitioning and ordering within partitions.
-* High-availability(Failover mainly) for various components in the change propagation pipeline
+* Horizontally scalable event sourcing and consumption
+* High-availability for various components in the change propagation pipeline
 * Metrics and monitoring 
 
 ## Key components of the Aesop architecture
@@ -30,7 +30,7 @@ The key components in the Aesop architecture are:
 
 The typical change propagation flow in the pipeline is as follows:
 
-* A Relay is started with one or more configured Event producers. A sample configuration of a relay with one or more Event producers is : [Sample Relay Configuration](https://github.com/Flipkart/aesop/blob/master/sample-hbase-relay/src/main/resources/external/spring-relay-config.xml)
+* A Relay is started with one or more configured Event producers. A sample configuration of a relay with one or more Event producers is here : [Sample Relay Configuration](https://github.com/Flipkart/aesop/blob/master/sample-hbase-relay/src/main/resources/external/spring-relay-config.xml)
 
 The component separation and design abstraction has these benefits:
 
