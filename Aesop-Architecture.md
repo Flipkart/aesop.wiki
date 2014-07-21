@@ -41,6 +41,10 @@ The typical change propagation flow in the pipeline is as follows:
     * An Event Consumer is associated with a Client using `RelayClientConfig` that points to a running relay and the Avro change event type that the consumer is interested in . The Client configuration file contains these definitions.
     * The Client instance is created by a Factory i.e. `DefaultClientFactory`. This factory takes a client configuration and one or more instances of `ConsumerRegistration` that associates an Event consumer with a source configuration.
     * The Client configuration may optionally also have a `BootstrapClientConfig`. This configuration refers to a Bootstrap server that may be used by the client for cold starts or when it falls off the relay. The client consumes snapshots from the Bootstrap server to catchup with the Relay and then switches to online consumption mode.
+* Each Event consumer is started by the Client after initialization using the last seen SCN (System Change Number). The Event consumer listens to a callback event for each change event consumed off the Relay or Bootstrap server. The event payload is of the Avro change event type. 
+* Each consumer may process the change event differently. Real consumers in a change propagation pipeline might write it to a downstream data store, log file or secondary index to enable searching.
+* The Bootstrap producer is a special kind of Event consumer that writes the change events to the MySQL snapshots database. This database is used by the Bootstrap server to serve data to consumers as described above.
+* The Aesop and Databus statistics collectors collect metrics and expose them via JMX. The dashboard uses these metrics to provide a real-time view of the change propagation pipeline. Some users of Aesop also consume the JMX metrics directly and push these to time series databases such as StatsD/Graphite and enable alerting using tools like Skyline. The JMX Monitor component is soon to be open sourced. Alternatives for this include [jmxtrans](https://github.com/jmxtrans/jmxtrans)
 
 The component separation and design abstraction has these benefits:
 
