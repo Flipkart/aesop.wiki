@@ -68,6 +68,20 @@ This information is for more involved use cases of Aesop - for e.g. sourcing cha
 ## Example : MySQL Relay
 
 ## Example : HBase Relay
-Please refer to the [[HBase change event producer]] to understand the design and implementation of the HBase Event Producer. 
+Please refer to the [[HBase change event producer]] for the design and implementation of the HBase Event Producer. 
+Follow these steps to run the HBase Relay:
+
+* This examples assumes a running HBase setup. For test purposes, you may install a single node HBase instance. 
+* Enable HBase replication and configure the SEP custom replication source. This is done in the standard `hbase-site.xml` file of the HBase instance. A sample is provided here : [Sample hbase-site.xml](https://github.com/Flipkart/aesop/blob/master/docs/hbase-site.xml). Follow instructions in the NGData HBase-SEP demo : [HBase SEP setup](https://github.com/NGDATA/hbase-indexer/blob/master/hbase-sep/hbase-sep-demo/README.md) to configure your HBase cluster and start it.
+* git clone aesop
+* Run `mvn clean install` in `sample-hbase-relay` directory. This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
+* Start the Relay in `sample-hbase-relay` directory:
+
+```xml
+java -cp "./target/sample-hbase-relay-1.0.7-SNAPSHOT.jar:\
+./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
+./src/main/resources/external/bootstrap.xml
+```
+* A successful start will display the startup message on the console, similar to that for the Memory Relay explained earlier in this page. You will also be able to access the Aesop relays console at `http://localhost:9090`.
 
 ## Example : Diff Relay
