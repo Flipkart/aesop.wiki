@@ -68,5 +68,6 @@ This information is for more involved use cases of Aesop - for e.g. sourcing cha
 ## Example : MySQL Relay
 
 ## Example : HBase Relay
+Please refer to the [[HBase change event producer]] to understand the design and implementation of the HBase Event Producer. 
 
 ## Example : Diff Relay
