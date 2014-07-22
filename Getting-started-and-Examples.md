@@ -85,9 +85,6 @@ java -cp "./target/sample-hbase-relay-1.0.7-SNAPSHOT.jar:\
 * A successful start will display the startup message on the console, similar to that for the Memory Relay explained earlier in this page. You will also be able to access the Aesop relays console at `http://localhost:9090`.
 * The next step is to generate some change events. This requires the following steps:
     * Setup schema for the sample HBase table "aesop-person" - This is done by running [SchemaSetupMain](https://github.com/Flipkart/aesop/blob/master/sample-hbase-relay/src/test/java/com/flipkart/aesop/relay/hbase/SchemaSetupMain.java) from the `sample-hbase-relay` Maven module. It may be run as follows:
-```xml
-java -cp "./target/classes:\
-./target/lib/*" com.flipkart.aesop.relay.hbase.SchemaSetupMain
-```
+`java -cp "./target/classes:./target/lib/*" com.flipkart.aesop.relay.hbase.SchemaSetupMain`
 
 ## Example : Diff Relay
