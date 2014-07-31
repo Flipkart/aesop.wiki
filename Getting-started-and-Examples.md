@@ -70,9 +70,9 @@ Follow these steps to run the MySql Relay:
 * This examples assumes a running MySql setup. It also assumes the user root with no password.
 * git clone aesop
 * Run `mvn clean install` in `sample-mysql-relay` directory. This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
-* A 'distribution` directory will be created in the `sample-mysql-relay` directory. This directory is the distribution which contains the built sample.
-* Run the script create_person.sh present in "distribution/sample-db" directory. This will create the sample database, users, tables and data required for this sample to run.
-* Now run the script "start.sh" present in "distribution" directory.
+* A `distribution` directory will be created in the `sample-mysql-relay` directory. This directory is the distribution which contains the built sample.
+* Run the script `create_person.sh` present in `distribution/sample-db` directory. This will create the sample database, users, tables and data required for this sample to run.
+* Now run the script `start.sh` present in `distribution` directory.
 * Sample MySql relay will now start.
 * A successful start will display a message like below on the console:
 ```xml
