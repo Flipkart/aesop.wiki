@@ -12,3 +12,8 @@ The following considerations are worth keeping in mind when using this producer:
 * A common way to create snapshots is using an Iterator API i.e. a Http REST like service that enables scanning through the source data in a paginated manner. The throughput of this service determines snapshotting throughput. 
 * Snapshots and deltas are loaded into memory using the Zeno state engine. The size of serialized snapshots will be limited by physical memory available on the host. Partitioning data and thereby reducing the size of snapshots might be a viable option.
 * Snapshots are a point-in-time extract of source data. The version of data is therefore tied to the time of these snapshots and not to individual updates on an entity. It is therefore quite possible for multiple updates to a data record/entity to occur between snapshots. Change data consumers will however only see updates grouped by time of snapshot and not as individual updates/versions.
+
+## Using the Pull change event producer
+
+User of this producer are required to provide implementations for the following:
+* An Iterator API for scanning data required for creating a Zeno snapshot or delta. A sample implementation of a Trooper Batch reader that invokes a Http REST iterator API is available in the `sample-snapshot-serializer` module : [User Data Scan Reader](https://github.com/Flipkart/aesop/blob/master/sample-snapshot-serializer/src/main/java/com/flipkart/aesop/serializer/batch/reader/UserInfoServiceScanReader.java)
