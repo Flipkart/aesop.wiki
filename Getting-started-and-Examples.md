@@ -136,3 +136,17 @@ Follow these steps to run the Diff Relay:
     * `sample-snapshot-serializer` : Creates snapshots periodically by calling the User data iterator API/Service
     * `sample-diff-relay` : Produces change events for the User data by comparing snapshots that were created by the `sample-snapshot-serializer`
 This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
+* This example expects the User data iterator API/Service to return data objects of the type `UserInfo` as defined in the sample Maven modules. Ensure you have the iterator API/service running at the location mentioned in `UserInfoServiceScanReader` which currently points to "http://localhost:25151/userservice/v0.1/customer/batch"
+* Edit `spring-batch-config.xml` in `sample-snapshot-serializer` Maven module to update the `serializedDataLocation` property value of this bean :
+```xml
+<bean id="stateTransitioner" class="com.flipkart.aesop.serializer.stateengine.DailyStateTransitioner">
+  <property name="serializerFactory">
+    <bean class="com.flipkart.aesop.serializer.serializers.RootSerializerFactory"/>
+  </property>
+  <property name="rootNFTypeSerializer">
+    <bean class="com.flipkart.aesop.serializer.serializers.UserInfoSerializer"/>
+  </property>
+  <property name="serializedDataLocation" value="/Users/regunath.balasubramanian/Documents/junk/zeno" />				
+</bean>
+```
+ to point to any existing directory. This is used to store serialized Netflix Zeno snapshots. 
