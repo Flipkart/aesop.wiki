@@ -160,7 +160,7 @@ java -cp "./target/sample-snapshot-serializer-1.0.7-SNAPSHOT.jar:\
 ```
 * Post successful startup, you may access the deployed job at : `http://localhost:8182/jobs`. The user data snapshot creation job is set to fire every 5 minutes. Check the directory set in the `serializedDataLocation` above for snapshot files after the job runs.
 * You would also need to edit the data source of the User data iterator API/service to modify record values between runs of the snapshot creation job. These changes will be captured in the snapshots and deltas created by the job.
-* Next, run the sample Diff producer in `sample-diff-relay`. Edit the file `spring-relay-config.xml` to update the `serializedDataLocation` property value of this bean:
+* Next, in order to run the sample Diff producer in `sample-diff-relay`, edit the file `spring-relay-config.xml` to update the `serializedDataLocation` property value of this bean:
 ```xml
 <bean id="diffInterpreter" class="com.flipkart.aesop.serializer.stateengine.DailyDiffInterpreter">
   <property name="serializedDataLocation" value="/Users/regunath.balasubramanian/Documents/junk/zeno" />    
@@ -171,3 +171,13 @@ java -cp "./target/sample-snapshot-serializer-1.0.7-SNAPSHOT.jar:\
 </bean>
 ```
 to point to the directory containing Netflix Zeno snapshots of User data created by the batch job.
+* Start the Relay in `sample-diff-relay` directory:
+
+```xml
+java -cp "./target/sample-diff-relay-1.0.7-SNAPSHOT.jar:\
+./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
+./src/main/resources/external/bootstrap.xml
+```
+* A successful start will display the startup message on the console, similar to that for the Memory Relay explained earlier in this page. You will also be able to access the Aesop relays console at `http://localhost:9090`.
+
+* The next step is to run a Consumer for this Relay. Follow instructions described earlier on this page to run the sample consumer available in `sample-client` Maven module. On successfully running the consumer, you can see change propagation metrics reflecting on the Aesop relays console at `http://localhost:9090`.
