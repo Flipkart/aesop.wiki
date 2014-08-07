@@ -9,7 +9,7 @@ The sample Memory Relay employs an Event producer that generates a series of eve
 
 Follow these steps to setup and run your first Memory based Relay:
 
-* git clone aesop
+* git clone aesop (ignore if done already)
 * Run `mvn clean install` in `sample-memory-relay` directory. This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
 * Start the Relay in `sample-memory-relay` directory:
 
@@ -68,7 +68,7 @@ This information is for more involved use cases of Aesop - for e.g. sourcing cha
 ## Example : MySQL Relay
 Follow these steps to run the MySql Relay:
 * This examples assumes a running MySql setup. It also assumes the user root with no password.
-* git clone aesop
+* git clone aesop (ignore if done already)
 * Run `mvn clean install` in `sample-mysql-relay` directory. This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
 * A `distribution` directory will be created in the `sample-mysql-relay` directory. This directory is the distribution which contains the built sample.
 * Run the script `create_person.sh` present in `distribution/sample-db` directory. This will create the sample database, users, tables and data required for this sample to run.
@@ -103,9 +103,9 @@ Follow these steps to run the MySql Relay:
 Refer to [[HBase change event producer]] for design and implementation details of the HBase Event Producer. 
 Follow these steps to run the HBase Relay:
 
-* This examples assumes a running HBase setup. For test purposes, you may install a single node HBase instance. 
+* This example assumes a running HBase setup. For test purposes, you may install a single node HBase instance. 
 * Enable HBase replication and configure the SEP custom replication source. This is done in the standard `hbase-site.xml` file of the HBase instance. A sample is provided here : [Sample hbase-site.xml](https://github.com/Flipkart/aesop/blob/master/docs/hbase-site.xml). Follow instructions in the NGData HBase-SEP demo : [HBase SEP setup](https://github.com/NGDATA/hbase-indexer/blob/master/hbase-sep/hbase-sep-demo/README.md) to configure your HBase cluster and start it.
-* git clone aesop
+* git clone aesop (ignore if done already)
 * Run `mvn clean install` in `sample-hbase-relay` directory. This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
 * Start the Relay in `sample-hbase-relay` directory:
 
@@ -129,3 +129,10 @@ java -cp "./target/sample-hbase-relay-1.0.7-SNAPSHOT.jar:\
 * The next step is to run a Consumer for this Relay. Follow instructions described earlier on this page to run the sample consumer available in `sample-client` Maven module. On successfully running the consumer, you can see change propagation metrics reflecting on the Aesop relays console at `http://localhost:9090`.
 
 ## Example : Diff Relay
+Refer to [[Pull change event producer]] for design and implementation details of the Diff based Pull event Producer. 
+Follow these steps to run the Diff Relay:
+* git clone aesop (ignore if done already)
+* Run `mvn clean install` in the following Maven module directories : 
+    * `sample-snapshot-serializer` : Creates snapshots periodically by calling the User data iterator API/Service
+    * `sample-diff-relay` : Produces change events for the User data by comparing snapshots that were created by the `sample-snapshot-serializer`
+This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
