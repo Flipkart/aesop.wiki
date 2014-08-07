@@ -150,3 +150,24 @@ This might take a while to download Aesop, Trooper and their dependencies from t
 </bean>
 ```
  to point to any existing directory. This is used to store serialized Netflix Zeno snapshots. 
+
+* Start the snapshot serializer batch job in `sample-snapshot-serializer` directory:
+
+```xml
+java -cp "./target/sample-snapshot-serializer-1.0.7-SNAPSHOT.jar:\
+./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
+./src/main/resources/external/bootstrap.xml
+```
+* Post successful startup, you may access the deployed job at : `http://localhost:8182/jobs`. The user data snapshot creation job is set to fire every 5 minutes. Check the directory set in the `serializedDataLocation` above for snapshot files after the job runs.
+* You would also need to edit the data source of the User data iterator API/service to modify record values between runs of the snapshot creation job. These changes will be captured in the snapshots and deltas created by the job.
+* Next, run the sample Diff producer in `sample-diff-relay`. Edit the file `spring-relay-config.xml` to update the `serializedDataLocation` property value of this bean:
+```xml
+<bean id="diffInterpreter" class="com.flipkart.aesop.serializer.stateengine.DailyDiffInterpreter">
+  <property name="serializedDataLocation" value="/Users/regunath.balasubramanian/Documents/junk/zeno" />    
+    <property name="serializerFactory">
+      <bean class="com.flipkart.aesop.serializer.serializers.RootSerializerFactory"/>
+    </property>
+  <property name="diffChangeEventMapper" ref="diffChangeEventMapper"/>
+</bean>
+```
+to point to the directory containing Netflix Zeno snapshots of User data created by the batch job.
