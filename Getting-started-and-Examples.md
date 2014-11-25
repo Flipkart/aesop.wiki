@@ -73,10 +73,12 @@ Follow these steps to run the MySql Relay:
 * A `distribution` directory will be created in the `sample-mysql-relay` directory. This directory is the distribution which contains the built sample.
 * Run the script `create_person.sh` present in `distribution/sample-db` directory. This will create the sample database, users, tables and data required for this sample to run.
 * Add the following lines in my.cnf if not already present and restart mysql server
+```xml
 log-bin=mysql-bin
 server-id=1
 binlog_format=ROW
 binlog_checksum=NONE (This last line to be added only for mysql 5.6 and above)
+```
 * Now run the script `start.sh` present in `distribution` directory.
 * Sample MySql relay will now start.
 * A successful start will display a message like below on the console:
