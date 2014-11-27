@@ -14,7 +14,7 @@ Follow these steps to setup and run your first Memory based Relay:
 * Start the Relay in `sample-memory-relay` directory:
 
 ```xml
-java -cp "./target/sample-memory-relay-1.0.7-SNAPSHOT.jar:\
+java -cp "./target/sample-memory-relay-1.0.8-SNAPSHOT.jar:\
 ./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
 ./src/main/resources/external/bootstrap.xml
 ```
@@ -41,7 +41,7 @@ The next step is to run a Consumer for this Memory based Relay. Do the following
 * Start the Consumer in `sample-client` directory:
 
 ```xml
-java -cp "./target/sample-client-1.0.7-SNAPSHOT.jar:\
+java -cp "./target/sample-client-1.0.8-SNAPSHOT.jar:\
 ./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
 ./src/main/resources/external/bootstrap.xml
 ```
