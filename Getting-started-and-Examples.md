@@ -106,7 +106,9 @@ binlog_checksum=NONE (This last line to be added only for mysql 5.6 and above)
 01:36:07.572 [binlog-parser-1] INFO  o.t.p.c.impl.logging.SLF4jLogWrapper.info 59 c.f.a.r.p.m.i.DefaultBinLogEventMapper - Mapped GenricRecord for schema Person_V1 : {"id": 5, "firstName": "jagadeesh", "lastName": "hv", "birthDate": 452543400000, "deleted": "false"}
 01:36:07.583 [binlog-parser-1] INFO  o.t.p.c.impl.logging.SLF4jLogWrapper.info 59 c.f.a.r.p.m.i.DefaultBinLogEventMapper - Mapped GenricRecord for schema Person_V1 : {"id": 5, "firstName": "jagadeesh", "lastName": "huliyar", "birthDate": 452543400000, "deleted": "false"}
 ```
-Now the steps to run a consumer of the relay events. Do the following:
+##Example : Sample-cluster-client
+Sample-cluster-client can be used for multiple relay events. We give an example of how to run the cluster-client for Mysql-Relay-Events.
+The steps to run a consumer of the mysql-relay events. Do the following:
 
 * Install the latest stable release of ZooKeeper from (http://zookeeper.apache.org/releases.html).
 * To start ZooKeeper you need a configuration file. Here is a sample, create it in $(Path_to_zookeeper)/conf/zoo.cfg:
