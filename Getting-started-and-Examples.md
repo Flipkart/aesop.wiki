@@ -106,7 +106,40 @@ binlog_checksum=NONE (This last line to be added only for mysql 5.6 and above)
 01:36:07.572 [binlog-parser-1] INFO  o.t.p.c.impl.logging.SLF4jLogWrapper.info 59 c.f.a.r.p.m.i.DefaultBinLogEventMapper - Mapped GenricRecord for schema Person_V1 : {"id": 5, "firstName": "jagadeesh", "lastName": "hv", "birthDate": 452543400000, "deleted": "false"}
 01:36:07.583 [binlog-parser-1] INFO  o.t.p.c.impl.logging.SLF4jLogWrapper.info 59 c.f.a.r.p.m.i.DefaultBinLogEventMapper - Mapped GenricRecord for schema Person_V1 : {"id": 5, "firstName": "jagadeesh", "lastName": "huliyar", "birthDate": 452543400000, "deleted": "false"}
 ```
+Now the steps to run a consumer of the relay events. Do the following:
 
+* Install the latest stable release of ZooKeeper from (http://zookeeper.apache.org/releases.html).
+* To start ZooKeeper you need a configuration file. Here is a sample, create it in $(Path_to_zookeeper)/conf/zoo.cfg:
+```xml
+tickTime=2000
+dataDir=/var/lib/zookeeper
+clientPort=2181
+```
+This file can be called anything, but for the sake of this discussion call it conf/zoo.cfg. 
+* Now that you created the configuration file, you can start ZooKeeper:
+```xml
+bin/zkServer.sh start
+```
+* git clone aesop (ignore if done already)
+* Run `mvn clean install` in `sample-client-cluster` directory. This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
+* Start the Client in `sample-client-cluster` directory:
+```xml
+sh sample-client-cluster/distribution/sample-client-cluster/start.sh
+```
+
+* Now on any MySQL event, you will see updates on console in both Relay and Consumer Client like:
+Relay:
+
+```xml
+15:46:49.229 [binlog-parser-1] INFO  o.t.p.c.impl.logging.SLF4jLogWrapper.info 59 c.f.a.r.p.m.i.DefaultBinLogEventMapper - Mapped GenricRecord for schema Person : {"id": 76, "firstName": "greg", "lastName": "chappel", "birthDate": 486844200000, "deleted": "false"}
+Event type:16
+```
+Client:
+
+```xml
+16:02:00.131 [callback-1] INFO  o.t.p.c.impl.logging.SLF4jLogWrapper.info 59 c.f.a.s.c.c.c.AbstractMySqlEventConsumer - Event : MysqlBinLogEventImpl [entityName : com.flipkart.aesop.events.ortest.person, eventType : DELETE, pKeyList : [id], keyValuePairs : {firstName=greg, lastName=chappel, deleted=false, id=40, birthDate=1985-06-06 00:00:00.0}
+```
+ 
 ## Example : HBase Relay
 Refer to [[HBase change event producer]] for design and implementation details of the HBase Event Producer. 
 Follow these steps to run the HBase Relay:
