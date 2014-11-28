@@ -128,6 +128,7 @@ sh sample-client-cluster/distribution/sample-client-cluster/start.sh
 ```
 
 * Now on any MySQL event, you will see updates on console in both Relay and Consumer Client like:
+
 Relay:
 
 ```xml
