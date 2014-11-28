@@ -107,7 +107,10 @@ binlog_checksum=NONE (This last line to be added only for mysql 5.6 and above)
 01:36:07.583 [binlog-parser-1] INFO  o.t.p.c.impl.logging.SLF4jLogWrapper.info 59 c.f.a.r.p.m.i.DefaultBinLogEventMapper - Mapped GenricRecord for schema Person_V1 : {"id": 5, "firstName": "jagadeesh", "lastName": "huliyar", "birthDate": 452543400000, "deleted": "false"}
 ```
 ##Example : Sample-cluster-client
-Sample-cluster-client can be used for multiple relay events. We give an example of how to run the cluster-client for Mysql-Relay-Events.
+Sample-cluster-client can be used for many types of relay events. We give an example of how to run the cluster-client for Mysql-Relay-Events.
+
+* First run the sample-mysql-relay server.
+
 The steps to run a consumer of the mysql-relay events. Do the following:
 
 * Install the latest stable release of ZooKeeper from (http://zookeeper.apache.org/releases.html).
@@ -140,7 +143,7 @@ Event type:16
 Client:
 
 ```xml
-16:02:00.131 [callback-1] INFO  o.t.p.c.impl.logging.SLF4jLogWrapper.info 59 c.f.a.s.c.c.c.AbstractMySqlEventConsumer - Event : MysqlBinLogEventImpl [entityName : com.flipkart.aesop.events.ortest.person, eventType : DELETE, pKeyList : [id], keyValuePairs : {firstName=greg, lastName=chappel, deleted=false, id=40, birthDate=1985-06-06 00:00:00.0}
+15:46:49.280 [callback-1] INFO  o.t.p.c.impl.logging.SLF4jLogWrapper.info 59 c.f.a.s.c.c.c.AbstractMySqlEventConsumer - Event : MysqlBinLogEventImpl [entityName : com.flipkart.aesop.events.ortest.person, eventType : DELETE, pKeyList : [id], keyValuePairs : {firstName=greg, lastName=chappel, deleted=false, id=40, birthDate=1985-06-06 00:00:00.0}
 ```
  
 ## Example : HBase Relay
