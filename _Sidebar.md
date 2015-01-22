@@ -8,6 +8,7 @@
     * [[MySQL change event producer]]
     * [[HBase change event producer]]
     * [[Pull change event producer]]
+* [[Aesop Consumer Datalayer]]
 * [[Scaling Aesop]]
     * [[Relay HA]]
     * [[Clustered Clients]]
