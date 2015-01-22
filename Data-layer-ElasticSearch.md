@@ -6,4 +6,10 @@ Data layer ElasticSearch consumes 2 types of Abstract Event:
 
 Event data transform() method is provided to conform data to the user's target data format, or any custom operation over Event data required before pushing to Downstream data store.
 
-Data layer ElasticSearch provides the flexibility of selecting Unicast, Multicast or Transport ElasticSearch Client , any one of these can be used for connecting to ElasticSearch Cluster Server.   
+Data layer ElasticSearch 3 types of ElasticSearchClients:
+ * UnicastClient
+ * MulticastClient
+ * TransportClient 
+ 
+Any one of these can be used for connecting to ElasticSearch Cluster Server. The Clients demo configurations are provided in sample-elastic-search-client-cluster-consumer which uses this datalayer.
+    
