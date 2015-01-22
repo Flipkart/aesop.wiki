@@ -1,4 +1,4 @@
-Aesop Consumer Datalayer consumes an Event which contain Change-log and Event type, relayed from Aesop-Relay. Consumer Datalayer depending on the Event type pushes the Event to Downstream data stores.
+Aesop Consumer Datalayer consumes an Event which contain Change-log and Event type, relayed from Relay Server. Consumer Datalayer depending on the Event type pushes the Event to Downstream data stores.
 
 Data store specific Consumer Datalayers in Aesop are:
 
