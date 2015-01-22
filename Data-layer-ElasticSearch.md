@@ -1,4 +1,4 @@
-Data layer ElasticSearch receives an Abstract Event from Aesop Relay and according to the Event Type pushes the Event Change to the Downstream data store, which is an Elastic Search Cluster.
+Data layer ElasticSearch receives an Event from Aesop Relay and according to the Event Type pushes the Event Change to the Downstream data store, which is an Elastic Search Cluster.
 
 Data layer ElasticSearch consumes 2 types of Abstract Event:
 * Upsert Event - Insert and Update Change-log Events.
