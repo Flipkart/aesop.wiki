@@ -199,8 +199,6 @@ events => bop=-1 eop=4294968639 Person=1 (24.854 ms)
 ```
 
 You can verify the contents in ElasticSearch using the REST API.
-
-*
  
 ## Example : HBase Relay
 Refer to [[HBase change event producer]] for design and implementation details of the HBase Event Producer. 
