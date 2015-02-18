@@ -14,3 +14,5 @@
     * [[Relay HA]]
     * [[Clustered Clients]]
 * [[Utilities]]
+    * [[AVRO Schema Generator]]
+
