@@ -29,3 +29,25 @@
 * When all clients are active the partitions are equally assigned to the Clients. They are hence load balanced and each partition is processed in parallel.
 * When a client goes down it’s partitions are assigned to the other remaining clients. Thus high availability is achieved.
 
+### Linkedin Databus Client
+* To handle each partition there is a Relay Puller, Relay Dispatcher and Event buffer on the client.
+* When getting data from a Bootstrap there is a Bootstrap Puller, Dispatcher and Event Buffer.
+* Puller gets data from the Relay/Bootstrap and the event is stored in the event buffer. When the event buffer is full the Puller blocks.
+* Dispatcher removes the events from the buffer and calls the callback driver.
+* The callback driver will call all the consumers for that partition. Each consumer is called in parallel.
+
+### Consumers
+* The consumer currently supported in PayZippy databus writes to a destination data source.
+* The consumer calls EventMapper and Transformer to get an Event pertaining to the schema of the destination data source.
+* The Event Mapper and Transformer transforms the event as per the mapping of source and destination schema.
+    * It maps the source entity to destination entity.
+    * Maps the source attribute to destination attribute.
+    * If there is a one-to-one correspondence between source entity and destination entity then "map-all" feature can be used. In this case the config is very simple. Please see sample application for details.
+        * Example : When creating a denormalized table out of number of related events this mapping would automatically map the source event to the destination table and also the columns.
+        * Maps the primary keys. 
+        * Example : In HBase composite keys are not supported. 
+        * The Event Mapper and Transformer will create the primary key in HBase from a combination of keys from source schema separated by a configured separator.
+* The mapped event is then passed on to the data layer. There are different implementations of the common data layer interface. One each for a destination data source.
+* Currently implementations are available for 
+    * MySql : Uses Spring JDBC Template.
+    * HBase : Uses Phoenix
