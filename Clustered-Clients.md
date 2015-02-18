@@ -39,6 +39,9 @@
 ### Consumers
 * The consumer currently supported in PayZippy databus writes to a destination data source.
 * The consumer calls EventMapper and Transformer to get an Event pertaining to the schema of the destination data source.
+* The mapped event is then passed on to the destination store data layer.
+
+### Event Mapper and Transformer 
 * The Event Mapper and Transformer transforms the event as per the mapping of source and destination schema.
     * It maps the source entity to destination entity.
     * Maps the source attribute to destination attribute.
@@ -47,6 +50,8 @@
         * Maps the primary keys. 
         * Example : In HBase composite keys are not supported. 
         * The Event Mapper and Transformer will create the primary key in HBase from a combination of keys from source schema separated by a configured separator.
+
+### Data Layer
 * The mapped event is then passed on to the data layer. There are different implementations of the common data layer interface. One each for a destination data source.
 * Currently implementations are available for 
     * MySql : Uses Spring JDBC Template.
