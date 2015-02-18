@@ -13,6 +13,7 @@
 * [[Scaling Aesop]]
     * [[Relay HA]]
     * [[Clustered Clients]]
+* [[Aesop Client Consuner]]
 * [[Utilities]]
     * [[AVRO Schema Generator]]
 
