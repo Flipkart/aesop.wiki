@@ -14,6 +14,7 @@
 * [[Aesop Client Consumer]]
     * [[Event Mapper and Transformer]]
     * [[Data Layer]]
+* [[Blocking Bootstrap]]
 * [[Utilities]]
     * [[AVRO Schema Generator]]
 
