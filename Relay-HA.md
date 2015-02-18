@@ -17,3 +17,5 @@
     * In fact we can have total of N relays with k leaders and n-k followers.
     * The clients can either read from each relay via a LB or act as spectators so that they know which relay is the leader and connect to that Relay.
     * This approach has not yet been implemented.
+
+![](https://github.com/Flipkart/aesop/blob/master/docs/Databus-High-Level-Architecture%20-%20High%20Level%20Architecture.png)
