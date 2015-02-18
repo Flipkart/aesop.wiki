@@ -13,7 +13,9 @@
 * [[Scaling Aesop]]
     * [[Relay HA]]
     * [[Clustered Clients]]
-* [[Aesop Client Consuner]]
+* [[Aesop Client Consumer]]
+    * [[Event Mapper and Transformer]]
+    * [[Data Layer]]
 * [[Utilities]]
     * [[AVRO Schema Generator]]
 
