@@ -5,11 +5,11 @@
     * Enhancements have been made to Open Replicator to support MySql version 5.6. 
     * [Bin Log](http://dev.mysql.com/doc/refman/5.6/en/binary-log.html) format for MySql version 5.6 is different from that of 5.5 for certain data types. Support has been added to handle the new format.
     * Other enhancements include support for handling [checksum](http://mysqlmusings.blogspot.in/2011/04/replication-event-checksum.html) feature in bin log.
-* MySql Producer registers a listener with Open Replicator. When events are processed in Open Replicator the Replication Listener in MySql producer is given a call back.
-* Various Event Processors are registered in MySql producer to handle specific event types (Insert, Update, Delete, InsertV2, UpdateV2, DeleteV2 for DML and various type of DDL events).
+* MySql Producer registers a [Replication Listener](https://github.com/Flipkart/aesop/blob/master/mysql-producer/src/main/java/com/flipkart/aesop/runtime/producer/eventlistener/OpenReplicationListener.java) with Open Replicator. When events are processed in Open Replicator the Replication Listener in MySql producer is given a call back.
+* Various [Event Processors](https://github.com/Flipkart/aesop/tree/master/mysql-producer/src/main/java/com/flipkart/aesop/runtime/producer/eventprocessor/impl) are registered in MySql producer to handle specific event types (Insert, Update, Delete, InsertV2, UpdateV2, DeleteV2 for DML and various type of DDL events).
 * The event processors are called to execute business logic based on the type of event.
     * For events of type DML
-        * Transaction Manager is called to handle the event. The Transaction Manager maintains the events and handles the life cycle of the Transaction until the Transaction has been committed. 
+        * [Transaction Manager](https://github.com/Flipkart/aesop/blob/master/mysql-producer/src/main/java/com/flipkart/aesop/runtime/producer/txnprocessor/impl/MysqlTransactionManagerImpl.java) is called to handle the event. The Transaction Manager maintains the events and handles the life cycle of the Transaction until the Transaction has been committed. 
         * Once the Transaction is committed the Transaction Manager adds the events into Event Buffer.
     * For events of type DDL (Currently for Alter)
         * The AVRO Schema Generator is called to regenerate the Schema for the table and update the schema registry in Relay.
