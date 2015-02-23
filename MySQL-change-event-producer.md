@@ -1,10 +1,8 @@
-* MySql Producer relies on [Open Replicator](https://github.com/whitesock/open-replicator). [Open Replicator](https://github.com/whitesock/open-replicator) reads the MySql bin log and converts them into events. 
-* Open Replicator has been forked and changes made. Open Replicator with changes can be found at [https://github.com/Flipkart/open-replicator](https://github.com/Flipkart/open-replicator)
-* Open Replicator reads bin log and convert it into events. 
-    * Open Replicator supported MySql version 5.5.
-    * Enhancements have been made to Open Replicator to support MySql version 5.6. 
-    * [Bin Log](http://dev.mysql.com/doc/refman/5.6/en/binary-log.html) format for MySql version 5.6 is different from that of 5.5 for certain data types. Support has been added to handle the new format.
-    * Other enhancements include support for handling [checksum](http://mysqlmusings.blogspot.in/2011/04/replication-event-checksum.html) feature in bin log.
+The MySql Producer relies on [Open Replicator](https://github.com/whitesock/open-replicator). It uses the Open Replicator to read MySql bin logs and convert them into change events. The Open Replicator project has been forked to [https://github.com/Flipkart/open-replicator](https://github.com/Flipkart/open-replicator) for the following reasons:
+    * Enable support for MySql version 5.6 [Bin Log](http://dev.mysql.com/doc/refman/5.6/en/binary-log.html) while the original version supports only version 5.5 event formats.
+    * Support for parsing [checksum](http://mysqlmusings.blogspot.in/2011/04/replication-event-checksum.html) introduced in version 5.6.
+
+The implementation details of this producer is as follows:
 * MySql Producer registers a [Replication Listener](https://github.com/Flipkart/aesop/blob/master/mysql-producer/src/main/java/com/flipkart/aesop/runtime/producer/eventlistener/OpenReplicationListener.java) with Open Replicator. When events are processed in Open Replicator the Replication Listener in MySql producer is given a call back.
 * Various [Event Processors](https://github.com/Flipkart/aesop/tree/master/mysql-producer/src/main/java/com/flipkart/aesop/runtime/producer/eventprocessor/impl) are registered in MySql producer to handle specific event types (Insert, Update, Delete, InsertV2, UpdateV2, DeleteV2 for DML and various type of DDL events).
 * The event processors are called to execute business logic based on the type of event.
