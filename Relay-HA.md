@@ -1,9 +1,9 @@
 ### High Availability of Relay Server
 High Availability of Relay Server with the following two approaches:
 
-**2 or more Relay Servers read from the Source Data Sources.**
+**Two or more Relay Servers read from the Source Data Source**
 
-In this case the clients connect to Relay Server via a LB. Since the requests from clients are over HTTP one of the Relay Servers or both can be serving the request based on the configuration in the LB. When one Relay goes down the other can still handle the requests. The solution is a simple one. However there will be additional load on the Network as two Relays would be reading from the same Master. 
+Two or more Relay Servers read from the Source Data Source. The clients connect to Relay Servers via a HTTP LB. Since the requests from clients are over HTTP one of the Relay Servers or both can be serving the request based on the configuration in the LB. When one Relay goes down the other can still handle the requests.  
 
 **Relay Chaining with HA using Leader Follower model.**
 
