@@ -1,5 +1,5 @@
 ### Event Mapper and Transformer 
-The [Event Mapper and Transformer](https://github.com/Flipkart/aesop/tree/master/client-event-consumer/src/main/java/com/flipkart/aesop/mapper) transforms the event as per the mapping of source and destination schema. It maps the source entity to destination entity. The source attribute is mapped to destination attribute within the entity.
+The [Event Mapper and Transformer](https://github.com/Flipkart/aesop/tree/master/consumers/client-event-consumer/src/main/java/com/flipkart/aesop/mapper) transforms the event as per the mapping of source and destination schema. It maps the source entity to destination entity. The source attribute is mapped to destination attribute within the entity.
 
 A source entity can be mapped to more than one destination entity types.
 
@@ -30,4 +30,4 @@ If there is a one-to-one correspondence between source entity and destination en
     	}
      }
 
-Please see [sample application](https://github.com/Flipkart/aesop/tree/master/sample-hbase-client-cluster-consumer) for details. 
+Please see [sample application](https://github.com/Flipkart/aesop/tree/master/samples/sample-hbase-client-cluster-consumer) for details. 
