@@ -165,7 +165,7 @@ This file can be called anything, but for the sake of this discussion call it co
 ```xml
 bin/zkServer.sh start
 ```
-* Start your ElasticSearch Cluster Server. The latest version of ElasticSearch is available here [Downloads](http://www.elasticsearch.org). Run the cluster server in MultiCast,Unicast and TransportClient configuration and configure the Sample-elastic-search-client-cluster-consumer accordingly.
+* Start your ElasticSearch Cluster Server. The latest version of ElasticSearch is available here [Elastic Search downloads](http://www.elasticsearch.org). Run the cluster server in MultiCast,Unicast and TransportClient configuration and configure the Sample-elastic-search-client-cluster-consumer accordingly.
 * git clone aesop (ignore if done already)
 * Run `mvn clean install` in `sample-elastic-search-client-cluster-consumer` directory. This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
 * Configure the ElasticSearchClient as MulticastClient,UnicastClient and TransportClient according to Server configuration in 
@@ -217,12 +217,12 @@ java -cp "./target/sample-hbase-relay-1.0.7-SNAPSHOT.jar:\
 ```
 * A successful start will display the startup message on the console, similar to that for the Memory Relay explained earlier in this page. You will also be able to access the Aesop relays console at `http://localhost:9090`.
 * The next step is to generate some change events. This requires the following steps:
-    * Setup schema for the sample HBase table "aesop-person" - this is done by running [SchemaSetupMain](https://github.com/Flipkart/aesop/blob/master/sample-hbase-relay/src/test/java/com/flipkart/aesop/relay/hbase/SchemaSetupMain.java) from the `sample-hbase-relay` Maven module. It may be run as follows: 
+    * Setup schema for the sample HBase table "aesop-person" - this is done by running [SchemaSetupMain](https://github.com/Flipkart/aesop/blob/master/samples/sample-hbase-relay/src/test/java/com/flipkart/aesop/relay/hbase/SchemaSetupMain.java) from the `sample-hbase-relay` Maven module. It may be run as follows: 
 
     `java -cp "./target/classes:./target/lib/*" 
     com.flipkart.aesop.relay.hbase.SchemaSetupMain`
 
-    * Injest data into the sample HBase table through a series of HBase Put/Delete operations -  this is done by running [PersonDataInjesterMain](https://github.com/Flipkart/aesop/blob/master/sample-hbase-relay/src/test/java/com/flipkart/aesop/relay/hbase/PersonDataInjesterMain.java) from the `sample-hbase-relay` Maven module. It may be run as follows: 
+    * Injest data into the sample HBase table through a series of HBase Put/Delete operations -  this is done by running [PersonDataInjesterMain](https://github.com/Flipkart/aesop/blob/master/samples/sample-hbase-relay/src/test/java/com/flipkart/aesop/relay/hbase/PersonDataInjesterMain.java) from the `sample-hbase-relay` Maven module. It may be run as follows: 
 
     `java -cp "./target/classes:./target/lib/*" 
     com.flipkart.aesop.relay.hbase.PersonDataInjesterMain`
