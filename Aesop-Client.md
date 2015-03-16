@@ -9,7 +9,3 @@ The following modules play a role
 * [Aesop Client Consumer](https://github.com/Flipkart/aesop/wiki/Aesop-Client-Consumer)
 * [Event Mapper and Transformer](https://github.com/Flipkart/aesop/wiki/Event-Mapper-and-Transformer)
 * [Data Layer](https://github.com/Flipkart/aesop/wiki/Data-Layer)
-
-### Aesop Client Event Consumer
-![](https://github.com/Flipkart/aesop/blob/master/docs/High-Level-Arch-Client-Cluster-Detail.png)
-
