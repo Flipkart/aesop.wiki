@@ -3,7 +3,7 @@ The [Event Mapper and Transformer](https://github.com/Flipkart/aesop/tree/master
 
 A source entity can be mapped to more than one destination entity types.
 
-If there is a one-to-one correspondence between source entity and destination entity then "map-all" feature can be used. In this case the config is very simple. For cases where some attributes of the destination entity maps to the source entity detailed mapping can be provided.
+If there is a one-to-one correspondence between source entity and destination entity then "map-all" feature can be used. In this case the config is very simple. For cases where some attributes of the destination entity maps to the source entity detailed mapping can be provided. Hierarchical mapping is supported as well. 
 
     MAPPER_CONFIG
     {
