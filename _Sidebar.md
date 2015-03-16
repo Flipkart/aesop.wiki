@@ -8,7 +8,7 @@
     * [[MySQL change event producer]]
     * [[HBase change event producer]]
     * [[Pull change event producer]]
-* [[Aesop Client Consumer]]
+* [[Aesop Client Event Consumer]]
     * [[Linkedin Databus Client]]
     * [[Aesop Client Consumer]]
     * [[Event Mapper and Transformer]]
