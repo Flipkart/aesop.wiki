@@ -9,7 +9,6 @@
     * [[HBase change event producer]]
     * [[Pull change event producer]]
 * [[Aesop Client]]
-    * [[Linkedin Databus Client]]
     * [[Aesop Client Consumer]]
     * [[Event Mapper and Transformer]]
     * [[Data Layer]]
