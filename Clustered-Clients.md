@@ -3,7 +3,7 @@
 
 ### High Availability and Load Balancing
 
-High Availability and Load Balancing on the clients is achieved by having partitioned clients participate in a cluster with each client handling a partition (part of the data set). The partitions are dynamically assigned via Helix. Client instances group themselves into a cluster. The combining agent is cluster name provided in the configuration. 
+High Availability and Load Balancing on the clients is achieved by having partitioned clients participate in a cluster with each client handling a partition (part of the data set). The partitions are dynamically assigned via [Helix](http://helix.apache.org/ ). Client instances group themselves into a cluster. The combining agent is cluster name provided in the configuration. 
 
 The partitions are dynamically assigned to the clients. Partition reassignment when instances join or leave the cluster is automatic and the load (number of partitions assigned) is uniform across instances. The partitions are numbered 0..N-1 and the client uses them to instantiate connections to the relay stream to consume events whose primary key belonged to the assigned partition partition.
  
