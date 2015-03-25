@@ -12,5 +12,5 @@ The implementation details of this producer is as follows:
     * The AVRO Schema Generator is called to regenerate the Schema for the table and update the schema registry in Relay.
     * Propagation of the DDL events to Clients is not yet supported. 
 
-The MySql producer generates SCN by a combination of the bin log sql file number and the location with in the bin log. The binlog file number is left shifted by 32 bits and the location with in it added to it.
-* Example if the bin log file is 1 and the location within the bin log file is 4 (start of bin log file) then SCN would be ((1<<32)+4).
+The MySql producer generates SCN by a combination of the bin log sql file number and the location within the bin log. In the resulting SCN, the binlog file number occupies the high 32 bits and the location occupies the low 32 bits.
+* Example if the bin log file is 1 and the location within the bin log file is 4 (from start of bin log file) then SCN would be (1<<32)|4 
