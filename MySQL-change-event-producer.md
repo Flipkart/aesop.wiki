@@ -14,3 +14,18 @@ The implementation details of this producer is as follows:
 
 The MySql producer generates SCN by a combination of the bin log sql file number and the location within the bin log. In the resulting SCN, the binlog file number occupies the high 32 bits and the location occupies the low 32 bits.
 * Example if the bin log file is 1 and the location within the bin log file is 4 (from start of bin log file) then SCN would be (1<<32)|4. In practice the same can be derived using (1<<32)+4.
+
+### Generational relay SCN generator
+The bin log offset based SCN generator for the relay does not support MySQL mastership transfers. This is because the bin log file number and offset can be quite different when a transfer happens. The resulting SCN number can even be earlier to the last seen SCN on the relay if the bin log file number is lower than current MySQL master. Different [SCN generation approaches](https://github.com/linkedin/databus/wiki/Databus-for-MySQL) are discussed in the Databus Wiki. Aesop has a [Generational SCN Generator](https://github.com/Flipkart/aesop/blob/master/runtimes/runtime-relay/src/main/java/com/flipkart/aesop/runtime/producer/impl/GenerationalSCNGenerator.java) that supports mastership transfers by checkpointing bin log host and change generation information. Checkpoints are currently on file system and not shared. A sample configuration to use this SCN generator in the MySQL event producer is as follows:
+```xml
+<property name="scnGenerator">
+    <bean id="generationalSCNGeneratorFactory" class="com.flipkart.aesop.runtime.producer.impl.GenerationalSCNGenerator">
+        <property name="relayLogicalSourceName" value="com.flipkart.aesop.events.ortest.Person"/>
+        <property name="checkpointPersistenceProvider">
+            <bean id="checkpointPersistenceProviderFactory" class="com.flipkart.aesop.runtime.producer.impl.FileSystemCPProviderFactory">
+                <property name="checkpointDir" value="../../../../sandbox/gen_SCN_CP_directory"/>
+            </bean>
+        </property>		    			    	
+    </bean>
+</property>		
+```
