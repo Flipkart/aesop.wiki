@@ -3,7 +3,11 @@ This page is a quick introduction to get you started running your first Relay on
 # Aesop Examples
 The examples that follow explore the various change propagation implementations of Aesop.
 
+* [[Relay Examples]]
+* [[Client Examples]]
+
 ## Example: Memory Relay in 5 minutes
+
 This is the simplest example and requires no coding effort. Please refer to [[Maven Dependencies]] to setup the requisite repository location in your Maven build settings.
 The sample Memory Relay employs an Event producer that generates a series of events simulating fictitious data change events.
 
