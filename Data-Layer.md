@@ -4,5 +4,8 @@ Currently implementations are available for
 * MySql : Uses Spring JDBC Template.
 * HBase : Uses Phoenix
 * Elastic Search : Provides UnicastClient, MulticastClient and TransportClient
+* Kafka: 
+        Provides Sync/ Async Destination Processors. 
+        ProducerRecordAdaptor extensible interface to create your own Key/Value/TopicName with additional support for codec Plugin for encoding the  K,V pair. 
 
 Refer samples for usage of each data layer.
