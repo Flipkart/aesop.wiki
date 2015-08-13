@@ -44,4 +44,6 @@ events => bop=-1 eop=4294968639 Person=1 (24.854 ms)
 ```
 
 You can verify the contents in Kafka using the Kafka console consumer script from the kafka root directory
+```
 bin/kafka-console-consumer.sh --zookeeper localhost:2181 --topic test --from-beginning 
+```
