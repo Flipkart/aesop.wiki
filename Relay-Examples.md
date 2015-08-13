@@ -58,6 +58,9 @@ java -cp "./target/sample-client-1.0.8-SNAPSHOT.jar:\
 * Now refresh the Aesop relays console at `http://localhost:9090`. You should see the newly registered localhost Consumer and the SCN of last consumed change event. The Metrics link in the dashboard shows live stats for event generation and consumption(this screenshot shows multiple consumers and highlights best and worst performing partition per consumer against producer SCN):
 ![Aesop Metrics](https://github.com/Flipkart/aesop/raw/master/docs/Aesop_Relay_Dashboard_Metrics.png)
 
+# More Aesop Examples
+This information is for more involved use cases of Aesop - for e.g. sourcing changes from a real database and applying it on downstream data sources. 
+
 ## Example : MySQL Relay
 Follow these steps to run the MySql Relay:
 * This examples assumes a running MySql setup. It also assumes the user root with no password.
