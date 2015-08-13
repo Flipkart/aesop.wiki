@@ -306,3 +306,6 @@ java -cp "lib/*" com.flipkart.aesop.avro.schemagenerator.main.SchemaGeneratorCli
 
 **********************************************************************************
 ```
+
+## Example: Kafka Client Consumer in 5 minutes
+* [[Kafka Client Consumer]]
