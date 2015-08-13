@@ -92,7 +92,7 @@ events => bop=-1 eop=4294968639 Person=1 (24.854 ms)
 
 You can verify the contents in ElasticSearch using the REST API.
  
-Kafka Client in 5 minutes.
+##Example : Sample-Kafka Client in 5 minutes.
 
 Follow the steps to setup:
 
