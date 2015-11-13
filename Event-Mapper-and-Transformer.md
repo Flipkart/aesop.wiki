@@ -30,4 +30,4 @@ If there is a one-to-one correspondence between source entity and destination en
     	}
      }
 
-Please see [sample application](https://github.com/Flipkart/aesop/tree/master/samples/sample-hbase-client-cluster-consumer) for details. 
+Please see [sample application](https://github.com/Flipkart/aesop/tree/master/samples/sample-mapper-processor-nesting-client) for details. 
