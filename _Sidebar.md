@@ -4,6 +4,7 @@
 * [[Change Propagation Approach]]
 * [[Change Propagation Approach Chinese]]
 * [[Maven dependencies]]
+* [[Maven dependencies Chinese]]
 * [[Getting started and Examples]]
     * [[Relay-Examples]]
     * [[Client-Examples]]
