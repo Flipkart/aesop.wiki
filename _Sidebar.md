@@ -1,10 +1,7 @@
 ### Table of Contents
 * [Aesop Wiki Home](https://github.com/Flipkart/aesop/wiki)
-* [[Aesop Wiki Home - Chinese]]
 * [[Change Propagation Approach]]
-* [[Change Propagation Approach Chinese]]
 * [[Maven dependencies]]
-* [[Maven dependencies Chinese]]
 * [[Getting started and Examples]]
     * [[Relay-Examples]]
     * [[Client-Examples]]
