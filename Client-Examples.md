@@ -117,6 +117,11 @@ bin/zkServer.sh start
           https://www.apache.org/dyn/closer.cgi?path=/kafka/0.8.2.1/kafka_2.9.2-0.8.2.1.tgz.
 * To start Kafka follow the steps listed here : http://kafka.apache.org/documentation.html#quickstart
 
+* Start the client by running : 
+```
+sh sample-kafka-client-cluster-consumer/distribution/script/start.sh
+```
+
 * Now on any MySQL event, you will see updates on console in both Relay and Consumer Client like:
 
 Relay:
