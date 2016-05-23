@@ -10,8 +10,8 @@ Follow these steps to setup and run your first Memory based Relay:
 * Start the Relay in `sample-memory-relay` directory :
 
 ```xml
-java -cp "./target/sample-memory-relay-1.0.8-SNAPSHOT.jar:\
-./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
+java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/*:./target/lib/*" \
+org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 ./src/main/resources/external/bootstrap.xml
 ```
 
@@ -123,14 +123,17 @@ org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 * The next step is to generate some change events. This requires the following steps:
     * Setup schema for the sample HBase table "aesop-person" - this is done by running [SchemaSetupMain](https://github.com/Flipkart/aesop/blob/master/samples/sample-hbase-relay/src/test/java/com/flipkart/aesop/relay/hbase/SchemaSetupMain.java) from the `sample-hbase-relay` Maven module. It may be run as follows: 
 
-    `java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/classes:./target/lib/*" 
-    com.flipkart.aesop.relay.hbase.SchemaSetupMain`
+    ```xml
+    java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/classes:./target/lib/*" 
+    com.flipkart.aesop.relay.hbase.SchemaSetupMain
+    ```
 
     * Injest data into the sample HBase table through a series of HBase Put/Delete operations -  this is done by running [PersonDataInjesterMain](https://github.com/Flipkart/aesop/blob/master/samples/sample-hbase-relay/src/test/java/com/flipkart/aesop/relay/hbase/PersonDataInjesterMain.java) from the `sample-hbase-relay` Maven module. It may be run as follows: 
 
-    `java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/classes:./target/lib/*" 
-    com.flipkart.aesop.relay.hbase.PersonDataInjesterMain`
-
+    ```xml
+    java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/classes:./target/lib/*" 
+    com.flipkart.aesop.relay.hbase.PersonDataInjesterMain
+    ```
 * The next step is to run a Consumer for this Relay. Follow instructions described earlier on this page to run the sample consumer available in `sample-client` Maven module. On successfully running the consumer, you can see change propagation metrics reflecting on the Aesop relays console at `http://localhost:9090`.
 
 ## Example : Diff Relay
