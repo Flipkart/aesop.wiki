@@ -7,7 +7,7 @@ Follow these steps to setup and run your first Memory based Relay:
 
 * git clone aesop (ignore if done already)
 * Run `mvn clean install` in `sample-memory-relay` directory. This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
-* Start the Relay in `sample-memory-relay` directory (Note: Update sample-memory-relay-1.0.8-SNAPSHOT.jar to the version you have built):
+* Start the Relay in `sample-memory-relay` directory :
 
 ```xml
 java -cp "./target/sample-memory-relay-1.0.8-SNAPSHOT.jar:\
@@ -34,11 +34,11 @@ java -cp "./target/sample-memory-relay-1.0.8-SNAPSHOT.jar:\
 The next step is to run a Consumer for this Memory based Relay. Do the following:
 
 * Run `mvn clean install` in `sample-client` directory. This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
-* Start the Consumer in `sample-client` directory (Note: Update sample-client-1.0.8-SNAPSHOT.jar to the version you have built):
+* Start the Consumer in `sample-client` directory :
 
 ```xml
-java -cp "./target/sample-client-1.0.8-SNAPSHOT.jar:\
-./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
+java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/*:./target/lib/*" \
+org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 ./src/main/resources/external/bootstrap.xml
 ```
 
@@ -112,23 +112,23 @@ Follow these steps to run the HBase Relay:
 * Enable HBase replication and configure the SEP custom replication source. This is done in the standard `hbase-site.xml` file of the HBase instance. A sample is provided here : [Sample hbase-site.xml](https://github.com/Flipkart/aesop/blob/master/docs/hbase-site.xml). Follow instructions in the NGData HBase-SEP demo : [HBase SEP setup](https://github.com/NGDATA/hbase-indexer/blob/master/hbase-sep/hbase-sep-demo/README.md) to configure your HBase cluster and start it.
 * git clone aesop (ignore if done already)
 * Run `mvn clean install` in `sample-hbase-relay` directory. This might take a while to download Aesop, Trooper and their dependencies from the various Maven repositories. 
-* Start the Relay in `sample-hbase-relay` directory (Note: Update sample-hbase-relay-1.0.7-SNAPSHOT.jar to the version you have built):
+* Start the Relay in `sample-hbase-relay` directory :
 
 ```xml
-java -cp "./target/sample-hbase-relay-1.0.7-SNAPSHOT.jar:\
-./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
+java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/*:./target/lib/*" \
+org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 ./src/main/resources/external/bootstrap.xml
 ```
 * A successful start will display the startup message on the console, similar to that for the Memory Relay explained earlier in this page. You will also be able to access the Aesop relays console at `http://localhost:9090`.
 * The next step is to generate some change events. This requires the following steps:
     * Setup schema for the sample HBase table "aesop-person" - this is done by running [SchemaSetupMain](https://github.com/Flipkart/aesop/blob/master/samples/sample-hbase-relay/src/test/java/com/flipkart/aesop/relay/hbase/SchemaSetupMain.java) from the `sample-hbase-relay` Maven module. It may be run as follows: 
 
-    `java -cp "./target/classes:./target/lib/*" 
+    `java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/classes:./target/lib/*" 
     com.flipkart.aesop.relay.hbase.SchemaSetupMain`
 
     * Injest data into the sample HBase table through a series of HBase Put/Delete operations -  this is done by running [PersonDataInjesterMain](https://github.com/Flipkart/aesop/blob/master/samples/sample-hbase-relay/src/test/java/com/flipkart/aesop/relay/hbase/PersonDataInjesterMain.java) from the `sample-hbase-relay` Maven module. It may be run as follows: 
 
-    `java -cp "./target/classes:./target/lib/*" 
+    `java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/classes:./target/lib/*" 
     com.flipkart.aesop.relay.hbase.PersonDataInjesterMain`
 
 * The next step is to run a Consumer for this Relay. Follow instructions described earlier on this page to run the sample consumer available in `sample-client` Maven module. On successfully running the consumer, you can see change propagation metrics reflecting on the Aesop relays console at `http://localhost:9090`.
@@ -156,11 +156,11 @@ This might take a while to download Aesop, Trooper and their dependencies from t
 ```
  to point to any existing directory. This is used to store serialized Netflix Zeno snapshots. 
 
-* Start the snapshot serializer batch job in `sample-snapshot-serializer` directory (Note: Update sample-snapshot-serializer-1.0.7-SNAPSHOT.jar to the version you have built):
+* Start the snapshot serializer batch job in `sample-snapshot-serializer` directory :
 
 ```xml
-java -cp "./target/sample-snapshot-serializer-1.0.7-SNAPSHOT.jar:\
-./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
+java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/*:./target/lib/*" \
+org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 ./src/main/resources/external/bootstrap.xml
 ```
 * Post successful startup, you may access the deployed job at : `http://localhost:8182/jobs`. The user data snapshot creation job is set to fire every 5 minutes. Check the directory set in the `serializedDataLocation` above for snapshot files after the job runs.
@@ -176,11 +176,11 @@ java -cp "./target/sample-snapshot-serializer-1.0.7-SNAPSHOT.jar:\
 </bean>
 ```
 to point to the directory containing Netflix Zeno snapshots of User data created by the batch job.
-* Start the Relay in `sample-diff-relay` directory (Note: Update sample-diff-relay-1.0.7-SNAPSHOT.jar to the version you have built):
+* Start the Relay in `sample-diff-relay` directory :
 
 ```xml
-java -cp "./target/sample-diff-relay-1.0.7-SNAPSHOT.jar:\
-./target/lib/*" org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \ 
+java -Dlog4j.configurationFile=file:<absolute path to log4j2.xml> -cp "./target/*:./target/lib/*" \
+org.trpr.platform.runtime.impl.bootstrap.BootstrapLauncher \
 ./src/main/resources/external/bootstrap.xml
 ```
 * A successful start will display the startup message on the console, similar to that for the Memory Relay explained earlier in this page. You will also be able to access the Aesop relays console at `http://localhost:9090`.
