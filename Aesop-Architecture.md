@@ -51,7 +51,7 @@ The component separation and design abstraction has these benefits:
 * Ability to reuse existing Producers, Relays and Client interfaces and implementations to create a change propagation pipeline where only event mapping and transformations need to be implemented.
 * Configuration driven deployment of multiple producers, relays or consumers on a server container instance. Life-cycle isolation across multiple components deployed on the same runtime.
 * Interface abstraction for most components. Enables creation and use of database specific change event producers (e.g. Postgres) and Consumers (e.g. indexing MySQL data on Lucene/Solr/Elastic Search)
-* Start with Pull (snapshot based) change propagation and move to Push (replication based) implementation when data freshness matters. Move back and forth beteen the two implementations while preserving the consumer interface.
+* Start with Pull (snapshot based) change propagation and move to Push (replication based) implementation when data freshness matters. Move back and forth between the two implementations while preserving the consumer interface.
 * Live monitoring using the Relay dashboard and detailed metrics via JMX
 
 ## Aesop modules
